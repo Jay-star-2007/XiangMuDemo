@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+alembic
+sqlalchemy
+pandas>=1.0.0
+numpy>=1.18.0
+pymysql
+pyecharts>=1.9.0
+jinja2
+cryptography
+matplotlib

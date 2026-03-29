@@ -1,0 +1,222 @@
+<mxfile host="65bd71144e">
+    <diagram id="flow-1" name="流程图">
+        <mxGraphModel dx="610" dy="476" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="start" value="开始" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="60" y="80" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="f1" value="前端加载页面\nApp.vue onMounted()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="70" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="f2" value="GET /api/options" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="70" width="150" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="b1" value="后端 app.py\nget_options()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="650" y="70" width="170" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="b2" value="data_loader\nget_product_options()\nget_benchmark_options()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="870" y="55" width="230" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="f3" value="返回 options\n前端渲染下拉框" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1150" y="70" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="f4" value="用户选择参数并点击\n“生成报告”" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="220" width="190" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="f5" value="POST /api/report\npayload: product_name, benchmark_index, mode, excess_mode, start_date, end_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="210" width="310" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="b3" value="app.py\ngenerate_report()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="220" width="180" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="p1" value="1) get_product_info()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="200" width="190" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p2" value="2) load_product_data()\n计算 new_net_value / ret" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="245" width="190" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="p3" value="3) validate_and_adjust_dates()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1030" y="305" width="190" height="40" as="geometry"/>
+                </mxCell>
+                <mxCell id="p4" value="4) load_index_data()\n(用户指数或默认万得全A等权)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="200" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="p5" value="5) 重定基/截断\nrebase_series + truncate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="260" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="p6" value="6) calculate_excess_series()\n几何/算术超额" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="320" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="p7" value="7) compute_performance_summary()\n收益区间 + 最大回撤 + 超额" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1260" y="380" width="220" height="55" as="geometry"/>
+                </mxCell>
+                <mxCell id="b4" value="组装 response\ninfo / charts / summary / adjusted_dates / remarks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="810" y="390" width="280" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="f6" value="前端渲染\n基础信息表 + ECharts + 统计表\n并可导出 PDF" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="450" y="390" width="280" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="end" value="结束" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="400" width="100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="start" target="f1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f1" target="f2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f2" target="b1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="b1" target="b2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="b2" target="f3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f3" target="f4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f4" target="f5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f5" target="b3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="b3" target="p1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p1" target="p2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p2" target="p3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p3" target="p4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p4" target="p5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e14" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p5" target="p6" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e15" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p6" target="p7" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e16" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="p7" target="b4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e17" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="b4" target="f6" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e18" style="edgeStyle=orthogonalEdgeStyle;html=1;" parent="1" source="f6" target="end" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="module-1" name="系统模块图">
+        <mxGraphModel dx="610" dy="476" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+            <root>
+                <mxCell id="m0"/>
+                <mxCell id="m1" parent="m0"/>
+                <mxCell id="frontend-box" value="前端层 (Vue3 + Vite)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" parent="m1" vertex="1">
+                    <mxGeometry x="60" y="80" width="420" height="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe1" value="App.vue\n- 参数选择\n- 调用 /api/options /api/report\n- 渲染表格/备注" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" parent="frontend-box" vertex="1">
+                    <mxGeometry x="20" y="40" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe2" value="ECharts\n净值/规模/超额曲线" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" parent="frontend-box" vertex="1">
+                    <mxGeometry x="220" y="40" width="170" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe3" value="Element Plus\n交互组件与消息提示" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" parent="frontend-box" vertex="1">
+                    <mxGeometry x="220" y="130" width="170" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe4" value="Axios\nHTTP 调用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" parent="frontend-box" vertex="1">
+                    <mxGeometry x="220" y="220" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="fe5" value="html2canvas + jsPDF\nPDF 导出" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=12;" parent="frontend-box" vertex="1">
+                    <mxGeometry x="20" y="180" width="180" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-box" value="后端层 (Flask)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" parent="m1" vertex="1">
+                    <mxGeometry x="560" y="80" width="520" height="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="be1" value="app.py\n路由层\n- GET /api/options\n- POST /api/report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" parent="backend-box" vertex="1">
+                    <mxGeometry x="20" y="40" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="be2" value="data_loader.py\n数据访问层\n- 产品/指数/日历加载\n- 日期校验调整" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" parent="backend-box" vertex="1">
+                    <mxGeometry x="220" y="40" width="180" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="be3" value="calculator.py\n计算层\n- 超额序列\n- 最大回撤\n- 统计汇总" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" parent="backend-box" vertex="1">
+                    <mxGeometry x="220" y="200" width="180" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="be4" value="报文组装\ninfo / charts / summary / remarks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=12;" parent="backend-box" vertex="1">
+                    <mxGeometry x="20" y="200" width="180" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="db-box" value="数据层 (MySQL)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" parent="m1" vertex="1">
+                    <mxGeometry x="1160" y="80" width="360" height="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="db1" value="product_netvalue_custodian\n产品净值、规模" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" parent="db-box" vertex="1">
+                    <mxGeometry x="20" y="50" width="300" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="db2" value="product_element\n产品要素、备注" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" parent="db-box" vertex="1">
+                    <mxGeometry x="20" y="130" width="300" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="db3" value="qt_indexquote\n指数行情" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" parent="db-box" vertex="1">
+                    <mxGeometry x="20" y="200" width="300" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="db4" value="stock_map\n指数映射" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" parent="db-box" vertex="1">
+                    <mxGeometry x="20" y="270" width="300" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="db5" value="comm_calendar\n周末/年末标记" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;" parent="db-box" vertex="1">
+                    <mxGeometry x="20" y="340" width="300" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-link" value="HTTP JSON\n/api/options\n/api/report" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="m1" vertex="1">
+                    <mxGeometry x="500" y="200" width="50" height="140" as="geometry"/>
+                </mxCell>
+                <mxCell id="me1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="fe4" target="api-link" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="api-link" target="be1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be1" target="be2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be1" target="be3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be2" target="db1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be2" target="db2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be2" target="db3" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be2" target="db4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be2" target="db5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be3" target="be4" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="be4" target="fe1" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me12" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="fe1" target="fe2" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="me13" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" parent="m1" source="fe1" target="fe5" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
